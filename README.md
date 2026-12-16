@@ -43,6 +43,19 @@ Or take a binary from the [releases](https://github.com/babarot/gist/releases).
 
 gist reads GitHub with the account [gh](https://cli.github.com/) is logged in to (`gh auth login`), or with `GH_TOKEN` or `GITHUB_TOKEN`. The token needs the `gist` scope to change gists. `gist auth` says where it found one and what it can do.
 
+## Verifying a release
+
+Each archive of a release, and its checksums file, comes with a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds) made by the release workflow. Check that an archive you downloaded was built by that workflow from this repository with the [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify):
+
+```bash
+gh attestation verify gist_Darwin_arm64.tar.gz \
+  --repo babarot/gist \
+  --signer-workflow babarot/gist/.github/workflows/release.yaml \
+  --source-ref refs/heads/main
+```
+
+A checksum taken from the same release only shows that the download matches that release; the attestation also shows that the archive was built by this repository's release workflow, not uploaded from somewhere else. Releases before the first one with attestations have none.
+
 ## Keys
 
 `?` lists every key, and the line at the bottom shows the ones that work where you are. A few to start with:
