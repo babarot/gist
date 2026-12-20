@@ -35,6 +35,7 @@ jobs:
       - name: Check that main has not moved on
         id: head
         run: |
+          set -o pipefail
           main=$(git ls-remote origin refs/heads/main | cut -f1)
           if [ "$main" = "$GITHUB_SHA" ]; then
             echo "latest=true" >>"$GITHUB_OUTPUT"
@@ -72,6 +73,9 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # A release builds from a clean module cache, so a cache entry that a
+          # pull request run poisoned cannot reach the published binaries
+          cache: false
       - name: Install Nix
         # GoReleaser needs nix-hash to publish to babarot/nur-packages
         uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
