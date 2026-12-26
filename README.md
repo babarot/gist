@@ -15,7 +15,10 @@ It opens your gists in a list, with the files of the one under the cursor below 
 - the gists you starred, and their comments
 - the lists kept from the last launch, shown at once and then read again
 
-![gist with made-up gists: looking through them, filtering them, and editing one](docs/demo.gif)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/demo-light.gif">
+  <img src="docs/demo.gif" alt="gist with made-up gists: looking through them, filtering them, and editing one">
+</picture>
 
 The [page](https://babarot.me/gist/) says the same in short.
 
@@ -126,7 +129,7 @@ Each follows its `XDG_*_HOME` when set.
 ```sh
 mise run test    # the tests, with the race detector
 mise run lint    # golangci-lint
-mise run demo    # record docs/demo.gif with VHS in Docker
+mise run demo    # record docs/demo.gif and docs/demo-light.gif with VHS in Docker
 ```
 
 [docs/architecture.md](docs/architecture.md) shows how the packages are layered.
