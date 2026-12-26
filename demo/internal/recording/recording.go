@@ -47,8 +47,12 @@ func (releases) Checked(string) error                                    { retur
 func (releases) Told(string) error                                       { return nil }
 
 // Run runs the TUI until it quits, as the version tagpr last set, with its notes
-// from the CHANGELOG.md at changelog. Nothing is written to the user's files.
-func Run(changelog string) error {
+// from the CHANGELOG.md at changelog, in the colors of theme. Nothing is written
+// to the user's files.
+func Run(changelog, theme string) error {
+	if theme != config.ThemeDefault && theme != config.ThemeLatte {
+		return fmt.Errorf("no theme named %q", theme)
+	}
 	rel, err := ReadChangelog(changelog, version.Version)
 	if err != nil {
 		return err
@@ -69,7 +73,7 @@ func Run(changelog string) error {
 		return err
 	}
 	cfg := config.Default()
-	cfg.Theme = config.ThemeDefault
+	cfg.Theme = theme
 	store := state.Open(filepath.Join(dir, "state"))
 	_, err = tui.Run(tui.Options{
 		Source: client, Via: "gh", Host: github.Host, CacheDir: filepath.Join(dir, "cache"),
